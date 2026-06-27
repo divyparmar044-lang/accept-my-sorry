@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Khushi 🥺</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe4ec);
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+/* Background Sorry Text */
+.bg{
+position:absolute;
+inset:0;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+grid-template-rows:repeat(3,1fr);
+opacity:0.08;
+pointer-events:none;
+font-size:28px;
+font-weight:bold;
+color:#c2185b;
+text-align:center;
+align-items:center;
+}
+
+.card{
+width:90%;
+max-width:550px;
+background:white;
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+z-index:2;
+}
+
+h1{
+color:#e91e63;
+margin-bottom:15px;
+}
+
+#question{
+font-size:22px;
+line-height:1.8;
+color:#555;
+}
+
+button{
+border:none;
+padding:12px 28px;
+margin:10px;
+border-radius:25px;
+font-size:18px;
+cursor:pointer;
+}
+
+#yesBtn{
+background:#e91e63;
+color:white;
+}
+
+#noBtn{
+background:#e0e0e0;
+}
+
+.gif{
+width:220px;
+border-radius:15px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+<div>Sorry 🥺</div>
+</div>
+
+<div class="card">
+
+<h1>🥺 Sorry Khushi 🥺</h1>
+
+<p id="question">
+🥺 Khushi, kya tum mera sorry accept karogi?
+</p>
+
+<img
+class="gif"
+src="https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif"
+alt="Sad Gif">
+
+<br><br>
+
+<button id="yesBtn">😊 Haan</button>
+<button id="noBtn">😒 Nahi</button>
+
+</div>
+
+<script>
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+
+const questions = [
+
+"😔 Abhi bhi thodi si gussa ho?",
+
+"🥺 Main sach me sorry hu...",
+
+"😅 Ek aur chance mil sakta hai?",
+
+"🥹 Please soch lo...",
+
+"🌸 Main wait kar raha hu...",
+
+"🥺 Sirf ek Haan bol do...",
+
+"😔 Itna bhi kya gussa...",
+
+"🥹 Khushi please..."
+];
+
+let i = 0;
+
+/* NO BUTTON FAST MOVE */
+
+function moveNo(){
+
+question.innerHTML =
+questions[i % questions.length];
+
+i++;
+
+noBtn.style.position = "absolute";
+
+noBtn.style.left =
+Math.random() * (window.innerWidth - 120) + "px";
+
+noBtn.style.top =
+Math.random() * (window.innerHeight - 70) + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES BUTTON */
+
+yesBtn.addEventListener("click", ()=>{
+
+document.body.innerHTML = `
+
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe4ec);
+padding:20px;
+">
+
+<div style="
+background:white;
+padding:35px;
+border-radius:30px;
+text-align:center;
+max-width:550px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+">
+
+<img
+src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+width="260"
+style="border-radius:15px;">
+
+<h1 style="
+color:#e91e63;
+margin-top:15px;
+">
+🎉 Thank You Khushi 💖
+</h1>
+
+<p style="
+font-size:22px;
+line-height:1.8;
+color:#555;
+margin-top:15px;
+">
+
+Yayyy! 🥳💖<br><br>
+
+Khushi ne finally mera sorry accept kar liya 😆🌸<br><br>
+
+Ab sab theek hai ✨
+
+</p>
+
+<h2 style="
+color:#e91e63;
+margin-top:15px;
+">
+Friendship Restored ✅💖
+</h2>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>
